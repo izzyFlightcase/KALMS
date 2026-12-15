@@ -680,16 +680,41 @@ a.case-card:hover span { color: var(--text); }
   .trust-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .carousel-track { grid-auto-columns: min(265px, 78vw); }
   .material-grid { gap: 1px; }
+  .hero {
+    min-height: 100svh;
+    align-items: flex-end;
+  }
   .hero-media {
     background-image:
-      linear-gradient(180deg, rgba(11,12,14,0.80) 0%, rgba(11,12,14,0.90) 68%, rgba(11,12,14,0.98) 100%),
+      linear-gradient(180deg, rgba(11,12,14,0.50) 0%, rgba(11,12,14,0.03) 13%, rgba(11,12,14,0.08) 32%, rgba(11,12,14,0.72) 48%, rgba(11,12,14,1) 58%, rgba(11,12,14,1) 100%),
       url("assets/hero-case-fog.jpg");
+    background-size: 100% 100%, auto 60%;
+    background-position: center, 78% 36px;
+    background-repeat: no-repeat;
   }
   .hero-media.has-photo {
     background-image:
-      linear-gradient(180deg, rgba(11,12,14,0.80) 0%, rgba(11,12,14,0.90) 68%, rgba(11,12,14,0.98) 100%),
+      linear-gradient(180deg, rgba(11,12,14,0.50) 0%, rgba(11,12,14,0.03) 13%, rgba(11,12,14,0.08) 32%, rgba(11,12,14,0.72) 48%, rgba(11,12,14,1) 58%, rgba(11,12,14,1) 100%),
       var(--hero-photo);
+    background-size: 100% 100%, auto 60%;
+    background-position: center, 78% 36px;
+    background-repeat: no-repeat;
   }
+  .hero-content {
+    padding-top: clamp(232px, 30svh, 290px);
+    padding-bottom: 58px;
+  }
+  .hero .kicker {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-shadow: 0 2px 12px rgba(11,12,14,0.85);
+  }
+  .hero h1 {
+    margin-bottom: 14px;
+    text-shadow: 0 2px 18px rgba(11,12,14,0.75);
+  }
+  .lede { margin-bottom: 24px; }
+  .scroll-cue { bottom: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
