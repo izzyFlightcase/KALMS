@@ -30,16 +30,31 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": ["LocalBusiness", "Manufacturer"],
     "name": "Kalms Flightcase GmbH & Co. KG",
     "alternateName": "KALMS Flightcase-Manufaktur",
     "description": "KALMS ist ein Flightcase-Hersteller für individuelle Transportcases und Kleinserien. Die Manufaktur in Hannover fertigt seit 1978 maßgenau nach Kundenvorgabe, unter anderem für Broadcast, Industrie, Orchester, Bands und Motorsport.",
     "foundingDate": "1978",
     "url": "https://kalms-orpin.vercel.app/",
     "telephone": "+49-511-3728104",
-    "email": "t.schrickel@kalms.de",
-    "image": "https://kalms-orpin.vercel.app/assets/hero-case-fog.jpg",
+    "email": "info@kalms.de",
+    "image": "https://kalms-orpin.vercel.app/assets/og-share.jpg",
     "logo": "https://kalms-orpin.vercel.app/assets/logo.png",
+    "sameAs": [
+      "https://www.linkedin.com/in/kalms-flightcase-9392812b1/",
+      "https://www.instagram.com/kalms_flightcase_official/",
+      "https://www.youtube.com/@KalmsFlightcase"
+    ],
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "telephone": "+49-511-3728104",
+        "email": "info@kalms.de",
+        "areaServed": ["DE", "EU", "Worldwide"],
+        "availableLanguage": ["de", "en"]
+      }
+    ],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Junkersstraße 14",
@@ -62,7 +77,26 @@
       }
     ],
     "areaServed": ["DE", "EU", "Worldwide"],
-    "knowsAbout": ["Flightcases nach Maß", "Transportkoffer", "19-Zoll-Racks", "Prototypenbau", "Einzelfertigung", "Kleinserien", "Instrumentencases", "SKB-Schutzkoffer", "CRDBAG"]
+    "knowsAbout": [
+      "Flightcases nach Maß",
+      "Transportkoffer",
+      "19-Zoll-Racks",
+      "Tripledoor-Racks",
+      "Slide-Hide-Racks",
+      "Workstation-Cases",
+      "FOH Regie-Cases",
+      "Rampencases",
+      "DJ-Cases",
+      "Shockmount-Racks",
+      "CNC-Schaumstoff-Inlays",
+      "Prototypenbau",
+      "Einzelfertigung",
+      "Kleinserien",
+      "Instrumentencases",
+      "Flightcase-Reparatur und Umbau",
+      "SKB-Schutzkoffer",
+      "CRDBAG"
+    ]
   }
   </script>
   <script type="application/ld+json">
@@ -83,7 +117,7 @@
         "name": "Was kostet ein Flightcase nach Maß?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Der Preis eines Flightcases nach Maß hängt von Größe, Plattenstärke, Ausstattung und Stückzahl ab. Nennen Sie uns Ihre Anforderungen, wir revanchieren uns mit einem individuellen Angebot. Zur Orientierung: Ein individuelles Einzelstück startet in der Regel ab ca. 250 bis 350 Euro netto. Bei Kleinserien und größeren Serien sinkt der Stückpreis durch optimierte Rüstzeiten."
+          "text": "Der Preis eines Flightcases nach Maß hängt von Größe, Plattenstärke, Ausstattung und Stückzahl ab. Nennen Sie uns Ihre Anforderungen, wir erstellen Ihnen kurzfristig ein individuelles Angebot. Zur Orientierung: Ein individuelles Einzelstück startet in der Regel ab ca. 250 bis 350 Euro netto. Bei Kleinserien und größeren Serien sinkt der Stückpreis durch optimierte Rüstzeiten."
         }
       },
       {
@@ -99,7 +133,7 @@
         "name": "Gibt es bei KALMS auch Standard-Flightcases?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Ja. Zwar ist unsere Spezialität die Entwicklung und Fertigung von individuellen Flightcases, wir haben aber auch Klassiker im Angebot, die Sie als Standard-Cases kaufen können. Natürlich in der bekannten KALMS-Qualität. Unser Sortiment reicht von Truhen in verschiedenen Größen über 19-Zoll-Cases und Handkoffer bis zum mobilen Trolley, ergänzt um Partnerlösungen von SKB und CRDBAG."
+          "text": "Ja. Zwar ist unsere Spezialität die Entwicklung und Fertigung von individuellen Flightcases, wir haben aber auch Klassiker im Angebot, die Sie als Standard-Cases kaufen können. Natürlich in der bekannten KALMS-Qualität. Unser Sortiment reicht von Truhen in verschiedenen Größen über 19-Zoll-Racks, Tripledoor- und Slide-Hide-Racks bis hin zu Workstations, FOH-Regiecases, Rampencases und DJ-Cases – auf Wunsch mit CNC-gefrästem Schaumstoff-Inlay sowie ergänzt um Partnerlösungen von SKB und CRDBAG."
         }
       },
       {
@@ -235,7 +269,20 @@
         <a class="btn btn-ghost" href="#loesungen">Lösungen entdecken</a>
       </div>
     </div>
-    <a class="scroll-cue" href="#was-wir-machen" aria-label="Weiter scrollen"></a>
+    <a class="scroll-cue" href="#fakten" aria-label="Weiter scrollen"></a>
+  </section>
+
+  <!-- ============ FAKTEN-LEISTE ============ -->
+  <section class="facts-bar" id="fakten" aria-label="KALMS Manufaktur auf einen Blick">
+    <div class="container">
+      <ul class="facts-list">
+        <li><strong>Seit 1978</strong><span>Manufaktur in Hannover</span></li>
+        <li><strong>Ab Stückzahl 1</strong><span>Einzelstück bis Serie</span></li>
+        <li><strong>5 Werktage</strong><span>Erster Prototyp</span></li>
+        <li><strong>3 Jahre Garantie</strong><span>Im Profil vernietet</span></li>
+        <li><strong>CNC nach Maß</strong><span>Inlays aus STEP &amp; DXF</span></li>
+      </ul>
+    </div>
   </section>
 
   <!-- ============ WAS WIR MACHEN ============ -->
@@ -255,8 +302,8 @@
         </ul>
 
         <p>Wenn Sie Equipment sicher transportieren müssen, das zu kostbar für Standard-Schutz ist, sind Sie bei uns an der richtigen Adresse.</p>
-        <p><strong>Überzeugen Sie sich selbst: Vereinbaren Sie einen Beratungstermin mit uns.</strong></p>
-        <a class="btn btn-primary" href="#kontakt">Beratungstermin vereinbaren</a>
+        <p><strong>Überzeugen Sie sich selbst – schicken Sie uns einfach Maße, Fotos oder eine kurze Skizze.</strong></p>
+        <a class="btn btn-primary" href="#kontakt">Unverbindliches Angebot anfragen</a>
       </div>
       <div class="split-media">
         <img src="assets/werkstatt.jpg" alt="Detailansicht eines maßgefertigten KALMS Flightcases mit Profilsystem und Schaumstoffauskleidung" />
@@ -269,7 +316,7 @@
     <div class="container">
       <p class="kicker">Der Unterschied</p>
       <h2 class="hook-headline">Ihr Inhalt: einzigartig.<br />Unsere Flightcases: dito.</h2>
-      <p class="hook-sub">Ein Flightcase von KALMS ist unverwechselbar. Und die Quintessenz der Erfahrungen, die wir seit 1978 in unserem Manufakturbetrieb sammeln. Manche Kunden bezeichnen unsere Cases sogar als „perfekt“ (und wer wären wir, unseren Kunden zu widersprechen?!). Folgende Eigenschaften schätzen unsere Auftraggeber besonders:</p>
+      <p class="hook-sub">Ein Flightcase von KALMS ist unverwechselbar – die Quintessenz der Erfahrung, die wir seit 1978 in unserer Manufaktur sammeln. Viele unserer Cases sind über Jahrzehnte weltweit im Einsatz. Folgende Eigenschaften schätzen unsere Auftraggeber besonders:</p>
 
       <div class="hook-grid">
         <article class="hook-card">
@@ -361,7 +408,7 @@
           </div>
           <div class="solution-body">
             <h3>Instrumentencases für Orchester &amp; Bands</h3>
-            <p>Wir haben unsere Wurzeln in der Musikszene. Kein Wunder, dass wir auch heute noch für viele Musiker die erste Geige spielen, wenn es um ideale und sichere Transportlösungen geht. Für Orchester und Bands konstruiert KALMS Instrumenten-Cases mit Schockabsorber-Inlays und Backline-Lösungen, die exakt auf das Verlademaß optimiert sind.</p>
+            <p>Unsere Wurzeln liegen in der Musikszene – seit 1978 vertrauen internationale Orchester und Tournee-Produktionen auf unsere Erfahrung. Für Orchester und Bands konstruiert KALMS Instrumenten-Cases mit Schockabsorber-Inlays und Backline-Lösungen, die exakt auf das Verlademaß optimiert sind.</p>
           </div>
         </article>
 
@@ -378,7 +425,8 @@
 
       <div class="section-cta-center">
         <p>Jetzt haben Sie einen Eindruck davon gewonnen, was wir können und für andere bereits produziert haben – jetzt ist es Zeit, Ihr Projekt zu besprechen. Wir freuen uns auf Sie.</p>
-        <a class="btn btn-primary" href="#kontakt">Termin vereinbaren</a>
+        <a class="btn btn-primary" href="#kontakt">Projekt kurz anfragen</a>
+        <p class="cta-note">Persönliche Rückmeldung in der Regel innerhalb von 1 Werktag.</p>
       </div>
     </div>
   </section>
@@ -569,7 +617,12 @@
         <p>Ihr Equipment muss sicher von A nach B – wir bauen das perfekte Case dafür. Schicken Sie uns Fotos, Skizzen oder CAD-Daten, und wir sagen Ihnen, wie Ihr individuelles Flightcase aussehen könnte. Egal ob Einzelstück, Kleinserie oder größere Serienfertigung.</p>
         <p class="contact-hint-strong">Keine fertigen Daten? Ein Handyfoto oder eine Beschreibung genügt für den Anfang.</p>
 
-        <form class="contact-form" data-contact-form>
+        <form class="contact-form" action="/api/contact" method="post" enctype="multipart/form-data" data-contact-form>
+          <div class="form-hp" aria-hidden="true">
+            <label for="f-website">Website</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <input type="hidden" name="form_started" value="" />
           <div class="form-row">
             <div class="form-field">
               <label for="f-name">Name</label>
@@ -594,14 +647,22 @@
             <label for="f-msg">Was soll transportiert werden?</label>
             <textarea id="f-msg" name="message" placeholder="Maße, Gewicht, Einsatzzweck, Stückzahl oder einfach kurz beschreiben …" required></textarea>
           </div>
-          <div class="form-upload-hint">
-            <strong>Fotos, Skizzen oder CAD-Daten mitschicken?</strong>
-            JPG, PDF, STEP, DXF — nach dem Klick öffnet sich Ihre vorbereitete E-Mail, an die Sie Ihre Dateien direkt anhängen können.
+          <div class="form-dropzone" data-dropzone>
+            <input id="f-files" name="attachments" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,.step,.stp,.dxf,.dwg,.stl,.zip" class="sr-only" data-file-input />
+            <label for="f-files" class="dropzone-label">
+              <span class="dropzone-title">Fotos, Skizzen oder CAD-Daten anhängen (optional)</span>
+              <span class="dropzone-sub">Dateien hierher ziehen oder <u>auswählen</u> · JPG, PNG, PDF, STEP, DXF, ZIP · max. 5 Dateien / 4 MB gesamt</span>
+            </label>
+            <ul class="file-list" data-file-list hidden></ul>
+            <p class="file-meta" data-file-meta hidden></p>
           </div>
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Unverbindlich anfragen</button>
-            <span class="form-status" data-form-status aria-live="polite"></span>
+            <button type="submit" class="btn btn-primary" data-submit-btn>Unverbindlich anfragen</button>
+            <span class="form-response-hint">Rückmeldung i. d. R. innerhalb von 1 Werktag</span>
           </div>
+          <div class="form-status" data-form-status role="status" aria-live="polite" hidden></div>
+          <div class="form-fallback" data-form-fallback hidden></div>
+          <p class="form-privacy">Ihre Angaben und Anhänge werden ausschließlich zur Bearbeitung Ihrer Anfrage an unser Team übermittelt (<a href="datenschutz.html">Datenschutzerklärung</a>).</p>
         </form>
       </div>
 
@@ -641,7 +702,7 @@
 
         <article class="faq-item">
           <h3>Was kostet ein Flightcase nach Maß?</h3>
-          <p>Der Preis eines Flightcases nach Maß hängt von Größe, Plattenstärke, Ausstattung und Stückzahl ab. Nennen Sie uns Ihre Anforderungen, wir revanchieren uns mit einem individuellen Angebot. Zur Orientierung: Ein individuelles Einzelstück startet in der Regel ab ca. 250 bis 350 Euro netto. Bei Kleinserien und größeren Serien sinkt der Stückpreis durch optimierte Rüstzeiten.</p>
+          <p>Der Preis eines Flightcases nach Maß hängt von Größe, Plattenstärke, Ausstattung und Stückzahl ab. Nennen Sie uns Ihre Anforderungen, wir erstellen Ihnen kurzfristig ein individuelles Angebot. Zur Orientierung: Ein individuelles Einzelstück startet in der Regel ab ca. 250 bis 350 Euro netto. Bei Kleinserien und größeren Serien sinkt der Stückpreis durch optimierte Rüstzeiten.</p>
         </article>
 
         <article class="faq-item">
@@ -651,7 +712,7 @@
 
         <article class="faq-item">
           <h3>Gibt es bei KALMS auch Standard-Flightcases?</h3>
-          <p>Ja. Zwar ist unsere Spezialität die Entwicklung und Fertigung von individuellen Flightcases, wir haben aber auch Klassiker im Angebot, die Sie als Standard-Cases kaufen können. Natürlich in der bekannten KALMS-Qualität. Unser Sortiment reicht von Truhen in verschiedenen Größen über 19-Zoll-Cases und Handkoffer bis zum mobilen Trolley, ergänzt um Partnerlösungen von SKB und CRDBAG.</p>
+          <p>Ja. Zwar ist unsere Spezialität die Entwicklung und Fertigung von individuellen Flightcases, wir haben aber auch Klassiker im Angebot, die Sie als Standard-Cases kaufen können. Natürlich in der bekannten KALMS-Qualität. Unser Sortiment reicht von Truhen in verschiedenen Größen über 19-Zoll-Racks, Tripledoor- und Slide-Hide-Racks bis hin zu Workstations, FOH-Regiecases, Rampencases und DJ-Cases – auf Wunsch mit CNC-gefrästem Schaumstoff-Inlay sowie ergänzt um Partnerlösungen von SKB und CRDBAG.</p>
         </article>
 
         <article class="faq-item">

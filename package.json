@@ -1,0 +1,13 @@
+{
+  "name": "kalms-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KALMS Flightcase GmbH & Co. KG — Website & Kontakt-API",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "busboy": "^1.6.0",
+    "nodemailer": "^6.10.0"
+  }
+}
