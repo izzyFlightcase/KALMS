@@ -49,21 +49,60 @@
     });
   });
 
+  /* ---- Static project inquiry form -> structured mailto ---- */
+  var form = document.querySelector("[data-contact-form]");
+  if (form) {
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var name = (form.querySelector('[name="name"]') || {}).value || "";
+      var company = (form.querySelector('[name="company"]') || {}).value || "";
+      var email = (form.querySelector('[name="email"]') || {}).value || "";
+      var phone = (form.querySelector('[name="phone"]') || {}).value || "";
+      var msg = (form.querySelector('[name="message"]') || {}).value || "";
+
+      var subject = "Flightcase-Anfrage" + (company.trim() ? " – " + company.trim() : name.trim() ? " – " + name.trim() : "");
+      var lines = [
+        "Hallo KALMS-Team,",
+        "",
+        "ich möchte ein Flightcase anfragen:",
+        "",
+        msg.trim() || "(Beschreibung / Maße / Fotos bitte ergänzen)",
+        "",
+        "--- Kontaktdaten ---",
+        "Name: " + (name.trim() || "–"),
+        "Unternehmen: " + (company.trim() || "–"),
+        "E-Mail: " + (email.trim() || "–"),
+        "Telefon: " + (phone.trim() || "–"),
+        "",
+        "(Hinweis: Fotos, Skizzen oder CAD-Daten können Sie direkt an diese E-Mail anhängen.)"
+      ];
+      var mailto = "mailto:i.tuzhaev@kalms.de?cc=t.schrickel@kalms.de&subject=" +
+        encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(lines.join("\n"));
+
+      var status = form.querySelector("[data-form-status]");
+      if (status) {
+        status.textContent = "Ihr E-Mail-Programm öffnet sich mit Ihrer ausgefüllten Anfrage — Fotos/CAD-Daten einfach anhängen.";
+      }
+      window.location.href = mailto;
+    });
+  }
+
   /* ---- Reveal-on-scroll (only when JS runs → no-JS stays visible) ---- */
   if ("IntersectionObserver" in window) {
     var targets = document.querySelectorAll(
-      ".section h2, .kicker, .hook-card, .solution-card, .material-item, .process-step, .faq-item, .split-text, .split-media, .quote-checklist, .contact-block, .hero-content > *"
+      ".section h2, .kicker, .hook-card, .trust-logo-card, .solution-card, .material-item, .process-step, .case-study-card, .faq-item, .split-text, .split-media, .quote-checklist, .contact-block, .contact-form, .hero-content > *"
     );
     targets.forEach(function (el) { el.setAttribute("data-reveal", ""); });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e, i) {
         if (e.isIntersecting) {
-          e.target.style.transitionDelay = Math.min(i * 60, 240) + "ms";
+          e.target.style.transitionDelay = Math.min(i * 50, 220) + "ms";
           e.target.classList.add("in");
           io.unobserve(e.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
     targets.forEach(function (el) { io.observe(el); });
   }
 
@@ -87,6 +126,7 @@
 
   function loadPhotos() {
     document.querySelectorAll("[data-img]").forEach(function (el) {
+      if (el.closest("[hidden]")) return;
       tryLoad(el.dataset.img, function (src) {
         el.style.backgroundImage = "url('" + src + "')";
         el.style.backgroundSize = "cover";
