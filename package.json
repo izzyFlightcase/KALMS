@@ -4,7 +4,7 @@
   "private": true,
   "description": "KALMS Flightcase GmbH & Co. KG — Website & Kontakt-API",
   "engines": {
-    "node": ">=20.0.0"
+    "node": "24.x"
   },
   "dependencies": {
     "busboy": "^1.6.0",
