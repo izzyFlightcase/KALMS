@@ -377,6 +377,96 @@
   if (document.readyState === "complete") loadPhotos();
   else window.addEventListener("load", loadPhotos);
 
+  /* ---- Gallery lightbox (Standard-Cases / Verschiedenes / Truhe / Rack / Archiv) ---- */
+  var lightbox = document.getElementById("lightbox");
+  if (lightbox) {
+    var lbImg = lightbox.querySelector("[data-lb-img]");
+    var lbCounter = lightbox.querySelector("[data-lb-counter]");
+    var lbClose = lightbox.querySelector("[data-lb-close]");
+    var lbPrev = lightbox.querySelector("[data-lb-prev]");
+    var lbNext = lightbox.querySelector("[data-lb-next]");
+    var lbItems = [];
+    var lbIndex = 0;
+    var lbTrigger = null;
+    var touchStartX = 0;
+
+    var renderLightbox = function () {
+      if (!lbItems.length || !lbImg) return;
+      var item = lbItems[lbIndex];
+      lbImg.src = item.src;
+      lbImg.alt = item.alt;
+      if (lbCounter) lbCounter.textContent = (lbIndex + 1) + " / " + lbItems.length;
+      var multi = lbItems.length > 1;
+      if (lbPrev) lbPrev.hidden = !multi;
+      if (lbNext) lbNext.hidden = !multi;
+    };
+
+    var openLightbox = function (items, index, triggerEl) {
+      lbItems = items;
+      lbIndex = index;
+      lbTrigger = triggerEl || null;
+      renderLightbox();
+      lightbox.hidden = false;
+      document.body.classList.add("lightbox-open");
+      if (lbClose) lbClose.focus();
+    };
+
+    var closeLightbox = function () {
+      if (lightbox.hidden) return;
+      lightbox.hidden = true;
+      document.body.classList.remove("lightbox-open");
+      if (lbImg) lbImg.removeAttribute("src");
+      if (lbTrigger && typeof lbTrigger.focus === "function") lbTrigger.focus();
+    };
+
+    var stepLightbox = function (delta) {
+      if (lbItems.length < 2) return;
+      lbIndex = (lbIndex + delta + lbItems.length) % lbItems.length;
+      renderLightbox();
+    };
+
+    document.querySelectorAll(".carousel-track").forEach(function (track) {
+      var zoomCards = Array.prototype.slice.call(track.querySelectorAll(".case-card-zoom"));
+      zoomCards.forEach(function (card, idx) {
+        card.addEventListener("click", function () {
+          var items = zoomCards.map(function (c) {
+            var img = c.querySelector("img");
+            return {
+              src: img ? img.getAttribute("src") : "",
+              alt: img ? img.getAttribute("alt") || "" : ""
+            };
+          }).filter(function (it) { return Boolean(it.src); });
+          openLightbox(items, idx, card);
+        });
+      });
+    });
+
+    if (lbClose) lbClose.addEventListener("click", closeLightbox);
+    if (lbPrev) lbPrev.addEventListener("click", function () { stepLightbox(-1); });
+    if (lbNext) lbNext.addEventListener("click", function () { stepLightbox(1); });
+
+    lightbox.addEventListener("click", function (ev) {
+      if (ev.target === lightbox) closeLightbox();
+    });
+
+    lightbox.addEventListener("touchstart", function (ev) {
+      if (ev.touches && ev.touches.length === 1) touchStartX = ev.touches[0].clientX;
+    }, { passive: true });
+
+    lightbox.addEventListener("touchend", function (ev) {
+      if (!ev.changedTouches || ev.changedTouches.length !== 1) return;
+      var dx = ev.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    document.addEventListener("keydown", function (ev) {
+      if (lightbox.hidden) return;
+      if (ev.key === "Escape") closeLightbox();
+      else if (ev.key === "ArrowLeft") stepLightbox(-1);
+      else if (ev.key === "ArrowRight") stepLightbox(1);
+    });
+  }
+
   /* ---- Footer year ---- */
   var yearEl = document.querySelector("[data-year]");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
