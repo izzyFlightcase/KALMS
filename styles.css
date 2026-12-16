@@ -672,6 +672,136 @@ body.lightbox-open { overflow: hidden; }
   .case-card-zoom .case-img::after { opacity: 0.85; transform: scale(1); }
 }
 
+/* ---------- Ausgesuchte Partner (SKB & CRDBAG) ---------- */
+.partners-block {
+  margin-top: clamp(48px, 6vw, 72px);
+  padding-top: clamp(36px, 4.5vw, 52px);
+  border-top: 1px solid var(--line);
+}
+.partners-header {
+  max-width: 66ch;
+  margin-bottom: 28px;
+}
+.partners-sub {
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  margin-top: 6px;
+}
+.partners-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.partner-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.partner-card:hover {
+  border-color: rgba(90, 143, 181, 0.5);
+  transform: translateY(-2px);
+}
+.partner-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.015);
+}
+.partner-logo-link {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.96;
+  transition: opacity 0.2s var(--ease);
+}
+.partner-logo-link:hover { opacity: 1; }
+.partner-logo-svg {
+  display: block;
+  width: auto;
+  max-width: 170px;
+}
+.partner-logo-skb { height: 34px; }
+.partner-logo-crdbag { height: 24px; }
+.partner-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-hi);
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(90, 143, 181, 0.35);
+  background: rgba(90, 143, 181, 0.1);
+  white-space: nowrap;
+}
+.partner-card-media {
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: #ffffff;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.partner-card-media-crd { background: #eeeeee; }
+.partner-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s var(--ease);
+}
+.partner-card:hover .partner-card-media img { transform: scale(1.025); }
+.partner-card-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex: 1;
+}
+.partner-card-body p {
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.62;
+  margin: 0;
+}
+.partner-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.partner-link-ext,
+.partner-link-cta {
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: color 0.2s var(--ease);
+}
+.partner-link-ext { color: var(--text); }
+.partner-link-ext:hover { color: var(--accent-hi); }
+.partner-link-cta { color: var(--accent-hi); }
+.partner-link-cta:hover { color: #ffffff; }
+@media (max-width: 820px) {
+  .partners-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .partner-card-head { padding: 16px 18px; }
+  .partner-card-body { padding: 18px 18px 20px; }
+  .partner-logo-skb { height: 28px; }
+  .partner-logo-crdbag { height: 19px; }
+  .partner-tag { font-size: 0.66rem; padding: 4px 9px; letter-spacing: 0.08em; }
+}
+
 /* ---------- Material (subpages) ---------- */
 .material-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 48px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .material-item { background: var(--bg); padding: 34px 28px; }
