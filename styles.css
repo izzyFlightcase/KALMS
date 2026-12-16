@@ -360,12 +360,17 @@ h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; line-height:
   margin: 0 auto;
   max-width: 58ch;
 }
+.trust-showcase {
+  display: block;
+}
 .trust-logos {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
 }
 .trust-logo-card {
+  position: relative;
+  width: 100%;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -374,30 +379,165 @@ h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; line-height:
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: border-color 0.3s var(--ease), background 0.3s var(--ease), transform 0.3s var(--ease);
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.28s var(--ease), background 0.28s var(--ease), transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
 }
-.trust-logo-card:hover {
-  border-color: rgba(90, 143, 181, 0.55);
-  background: var(--surface-2);
+.trust-logo-card[data-brand="manthey"]       { --brand-glow: rgba(225, 17, 33, 0.58);  --brand-tint: rgba(225, 17, 33, 0.08); }
+.trust-logo-card[data-brand="zeiss"]         { --brand-glow: rgba(62, 114, 245, 0.62); --brand-tint: rgba(26, 62, 185, 0.10); }
+.trust-logo-card[data-brand="ndr"]           { --brand-glow: rgba(42, 114, 230, 0.58); --brand-tint: rgba(42, 114, 230, 0.08); }
+.trust-logo-card[data-brand="tvn"]           { --brand-glow: rgba(28, 116, 230, 0.58); --brand-tint: rgba(28, 116, 230, 0.08); }
+.trust-logo-card[data-brand="schmidt-array"] { --brand-glow: rgba(215, 224, 235, 0.48); --brand-tint: rgba(255, 255, 255, 0.05); }
+.trust-logo-card[data-brand="scorpions"]     { --brand-glow: rgba(235, 240, 248, 0.52); --brand-tint: rgba(255, 255, 255, 0.055); }
+
+.trust-logo-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.trust-logo-card.is-active {
+  border-color: var(--brand-glow, rgba(90, 143, 181, 0.6));
+  background: linear-gradient(180deg, var(--brand-tint, rgba(90, 143, 181, 0.07)), var(--surface-2));
+  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.85);
   transform: translateY(-3px);
 }
+@media (hover: hover) and (pointer: fine) {
+  .trust-logo-card:hover {
+    border-color: var(--brand-glow, rgba(90, 143, 181, 0.6));
+    background: linear-gradient(180deg, var(--brand-tint, rgba(90, 143, 181, 0.07)), var(--surface-2));
+    box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.85);
+    transform: translateY(-3px);
+  }
+}
+
+.trust-logo-stack {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+}
 .trust-logo-card img {
+  display: block;
   max-width: 100%;
   max-height: 48px;
   width: auto;
   height: auto;
   object-fit: contain;
-  opacity: 0.78;
-  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease), filter 0.28s var(--ease);
 }
-.trust-logo-card:hover img {
+.trust-logo-card img.logo-mono {
+  opacity: 0.64;
+}
+.trust-logo-card img.logo-color {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  opacity: 0;
+  pointer-events: none;
+}
+.trust-logo-card.is-active img.logo-mono:not(.logo-mono-only) {
+  opacity: 0;
+  transform: scale(1.04);
+}
+.trust-logo-card.is-active img.logo-color {
   opacity: 1;
   transform: scale(1.04);
+}
+.trust-logo-card.is-active img.logo-mono-only {
+  opacity: 1;
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.24));
+}
+@media (hover: hover) and (pointer: fine) {
+  .trust-logo-card:hover img.logo-mono:not(.logo-mono-only) {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  .trust-logo-card:hover img.logo-color {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  .trust-logo-card:hover img.logo-mono-only {
+    opacity: 1;
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.24));
+  }
 }
 /* Optische Feinjustierung für sehr schmale / sehr hohe Wortmarken */
 .trust-logo-card img.logo-tall { max-height: 56px; }
 .trust-logo-card img.logo-wide { max-height: 36px; }
-.trust-logo-card img.logo-badge { max-height: 54px; }
+.trust-logo-card img.logo-badge { height: 54px; max-height: 54px; width: auto; }
+
+/* Kunden-Einzeiler unter den Logos (Hover am Desktop, Tippen am Handy) */
+.trust-detail {
+  margin: 20px auto 0;
+  max-width: 1080px;
+  min-height: 54px;
+  padding: 13px 24px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+.trust-detail.is-shown {
+  background: var(--surface);
+  border-color: var(--line);
+}
+.trust-detail-hint {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+  opacity: 0.72;
+  letter-spacing: 0.01em;
+}
+.trust-hint-mobile { display: none; }
+@media (hover: none), (pointer: coarse) {
+  .trust-hint-desktop { display: none; }
+  .trust-hint-mobile { display: inline; }
+}
+.trust-detail-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  animation: trustDetailIn 0.22s var(--ease);
+}
+.trust-detail-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-hi);
+  background: rgba(90, 143, 181, 0.14);
+  border: 1px solid rgba(90, 143, 181, 0.34);
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.trust-detail-text {
+  font-size: 0.94rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.trust-detail-name {
+  color: var(--text);
+  font-weight: 700;
+}
+@keyframes trustDetailIn {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 /* ---------- Lösungen ---------- */
 .solutions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 44px; }
@@ -1152,7 +1292,10 @@ body.lightbox-open { overflow: hidden; }
   .facts-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
   .facts-list li:last-child { grid-column: 1 / -1; }
   .hook-grid, .solutions-grid, .material-grid, .cases-grid, .process-grid-4, .contact-details, .form-row { grid-template-columns: 1fr; }
-  .trust-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .trust-logo-card { height: 88px; padding: 16px 18px; }
+  .trust-detail { margin-top: 16px; padding: 12px 16px; min-height: 68px; }
+  .trust-detail-text { font-size: 0.88rem; }
   .carousel-track { grid-auto-columns: min(265px, 78vw); }
   .material-grid { gap: 1px; }
   .hero {

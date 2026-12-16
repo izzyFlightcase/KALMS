@@ -505,6 +505,96 @@
     });
   }
 
+  /* ---- Customer logo showcase (original color reveal + one-liner on hover/tap) ---- */
+  document.querySelectorAll("[data-trust-showcase]").forEach(function (showcase) {
+    var cards = Array.prototype.slice.call(showcase.querySelectorAll(".trust-logo-card"));
+    var detail = showcase.querySelector("[data-trust-detail]");
+    if (!cards.length || !detail) return;
+
+    var defaultHintHtml = detail.innerHTML;
+    var pinnedCard = null;
+    var activeCard = null;
+
+    var renderDetail = function (card) {
+      activeCard = card || null;
+      cards.forEach(function (c) {
+        var isActive = c === activeCard;
+        c.classList.toggle("is-active", isActive);
+        c.setAttribute("aria-pressed", String(c === pinnedCard));
+      });
+
+      if (!activeCard) {
+        detail.classList.remove("is-shown");
+        detail.innerHTML = defaultHintHtml;
+        return;
+      }
+
+      var tag = activeCard.dataset.tag || "";
+      var name = activeCard.dataset.name || "";
+      var desc = activeCard.dataset.desc || "";
+
+      var wrap = document.createElement("div");
+      wrap.className = "trust-detail-content";
+
+      if (tag) {
+        var tagEl = document.createElement("span");
+        tagEl.className = "trust-detail-tag";
+        tagEl.textContent = tag;
+        wrap.appendChild(tagEl);
+      }
+
+      var textEl = document.createElement("span");
+      textEl.className = "trust-detail-text";
+      if (name) {
+        var nameEl = document.createElement("strong");
+        nameEl.className = "trust-detail-name";
+        nameEl.textContent = name;
+        textEl.appendChild(nameEl);
+        textEl.appendChild(document.createTextNode(" – "));
+      }
+      textEl.appendChild(document.createTextNode(desc));
+      wrap.appendChild(textEl);
+
+      detail.innerHTML = "";
+      detail.appendChild(wrap);
+      detail.classList.add("is-shown");
+    };
+
+    cards.forEach(function (card) {
+      card.addEventListener("pointerenter", function (ev) {
+        if (ev.pointerType === "mouse") renderDetail(card);
+      });
+      card.addEventListener("focus", function () {
+        renderDetail(card);
+      });
+      card.addEventListener("click", function () {
+        if (pinnedCard === card) {
+          pinnedCard = null;
+          renderDetail(null);
+          card.blur();
+        } else {
+          pinnedCard = card;
+          renderDetail(card);
+        }
+      });
+    });
+
+    showcase.addEventListener("pointerleave", function (ev) {
+      if (ev.pointerType === "mouse") renderDetail(pinnedCard);
+    });
+
+    showcase.addEventListener("focusout", function (ev) {
+      if (!showcase.contains(ev.relatedTarget)) renderDetail(pinnedCard);
+    });
+
+    showcase.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") {
+        pinnedCard = null;
+        renderDetail(null);
+      }
+    });
+  });
+
   /* ---- Footer year ---- */
   var yearEl = document.querySelector("[data-year]");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
