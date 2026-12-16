@@ -30,10 +30,25 @@
     });
   }
 
-  /* ---- Standard-Cases carousel tabs ---- */
+  /* ---- Standard-Cases carousel tabs + prev/next arrows ---- */
   document.querySelectorAll("[data-carousel]").forEach(function (car) {
     var tabs = car.querySelectorAll(".tab");
     var panels = car.querySelectorAll(".carousel-track");
+    var prevBtn = car.querySelector("[data-car-prev]");
+    var nextBtn = car.querySelector("[data-car-next]");
+
+    var getActiveTrack = function () {
+      return car.querySelector(".carousel-track.is-active");
+    };
+
+    var updateNav = function () {
+      var track = getActiveTrack();
+      if (!track || !prevBtn || !nextBtn) return;
+      var maxScroll = track.scrollWidth - track.clientWidth;
+      prevBtn.disabled = track.scrollLeft <= 2;
+      nextBtn.disabled = maxScroll <= 2 || track.scrollLeft >= maxScroll - 2;
+    };
+
     tabs.forEach(function (tab) {
       tab.addEventListener("click", function () {
         var key = tab.dataset.tab;
@@ -43,10 +58,33 @@
           t.setAttribute("aria-selected", String(active));
         });
         panels.forEach(function (p) {
-          p.classList.toggle("is-active", p.dataset.panel === key);
+          var isMatch = p.dataset.panel === key;
+          p.classList.toggle("is-active", isMatch);
+          if (isMatch) p.scrollLeft = 0;
         });
+        updateNav();
       });
     });
+
+    panels.forEach(function (p) {
+      p.addEventListener("scroll", updateNav, { passive: true });
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        var track = getActiveTrack();
+        if (track) track.scrollBy({ left: -Math.max(260, track.clientWidth * 0.85), behavior: "smooth" });
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        var track = getActiveTrack();
+        if (track) track.scrollBy({ left: Math.max(260, track.clientWidth * 0.85), behavior: "smooth" });
+      });
+    }
+
+    window.addEventListener("resize", updateNav, { passive: true });
+    updateNav();
   });
 
   /* ---- Project inquiry form -> /api/contact (with Drag & Drop + mailto/copy fallback) ---- */
