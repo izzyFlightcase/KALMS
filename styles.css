@@ -711,8 +711,9 @@ body.lightbox-open { overflow: hidden; }
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px 14px;
-  padding: 20px 24px;
+  gap: 12px 16px;
+  min-height: 110px;
+  padding: 22px 24px;
   border-bottom: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.015);
 }
@@ -726,10 +727,10 @@ body.lightbox-open { overflow: hidden; }
 .partner-logo-svg {
   display: block;
   width: auto;
-  max-width: 170px;
+  max-width: 260px;
 }
-.partner-logo-skb { height: 34px; }
-.partner-logo-crdbag { height: 24px; }
+.partner-logo-skb { height: 64px; }
+.partner-logo-crdbag { height: 44px; }
 .partner-tag {
   font-size: 0.72rem;
   font-weight: 700;
@@ -743,23 +744,30 @@ body.lightbox-open { overflow: hidden; }
   white-space: nowrap;
 }
 .partner-card-media {
-  display: block;
-  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 176px;
+  margin: 20px 24px 0;
+  padding: 10px 16px;
+  border-radius: 10px;
   background: #ffffff;
   overflow: hidden;
-  border-bottom: 1px solid var(--line);
+  border: 1px solid var(--line);
 }
 .partner-card-media-crd { background: #eeeeee; }
 .partner-card-media img {
-  width: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
   transition: transform 0.35s var(--ease);
 }
-.partner-card:hover .partner-card-media img { transform: scale(1.025); }
+.partner-card:hover .partner-card-media img { transform: scale(1.03); }
 .partner-card-body {
-  padding: 22px 24px 24px;
+  padding: 18px 24px 24px;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -793,12 +801,14 @@ body.lightbox-open { overflow: hidden; }
 .partner-link-cta:hover { color: #ffffff; }
 @media (max-width: 820px) {
   .partners-grid { grid-template-columns: 1fr; }
+  .partner-card-head { min-height: 0; }
 }
 @media (max-width: 480px) {
-  .partner-card-head { padding: 16px 18px; }
-  .partner-card-body { padding: 18px 18px 20px; }
-  .partner-logo-skb { height: 28px; }
-  .partner-logo-crdbag { height: 19px; }
+  .partner-card-head { padding: 18px 18px 16px; }
+  .partner-card-media { height: 150px; margin: 16px 18px 0; }
+  .partner-card-body { padding: 16px 18px 20px; }
+  .partner-logo-skb { height: 48px; }
+  .partner-logo-crdbag { height: 32px; max-width: 210px; }
   .partner-tag { font-size: 0.66rem; padding: 4px 9px; letter-spacing: 0.08em; }
 }
 
