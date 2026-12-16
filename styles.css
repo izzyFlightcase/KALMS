@@ -386,29 +386,29 @@ h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; line-height:
   -webkit-tap-highlight-color: transparent;
   transition: border-color 0.28s var(--ease), background 0.28s var(--ease), transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
 }
-.trust-logo-card[data-brand="manthey"]       { --brand-glow: rgba(225, 17, 33, 0.58);  --brand-tint: rgba(225, 17, 33, 0.08); }
-.trust-logo-card[data-brand="zeiss"]         { --brand-glow: rgba(62, 114, 245, 0.62); --brand-tint: rgba(26, 62, 185, 0.10); }
-.trust-logo-card[data-brand="ndr"]           { --brand-glow: rgba(42, 114, 230, 0.58); --brand-tint: rgba(42, 114, 230, 0.08); }
-.trust-logo-card[data-brand="tvn"]           { --brand-glow: rgba(28, 116, 230, 0.58); --brand-tint: rgba(28, 116, 230, 0.08); }
-.trust-logo-card[data-brand="schmidt-array"] { --brand-glow: rgba(215, 224, 235, 0.48); --brand-tint: rgba(255, 255, 255, 0.05); }
-.trust-logo-card[data-brand="scorpions"]     { --brand-glow: rgba(235, 240, 248, 0.52); --brand-tint: rgba(255, 255, 255, 0.055); }
+.trust-logo-card[data-brand="manthey"]       { --brand-glow: rgba(225, 17, 33, 0.28); }
+.trust-logo-card[data-brand="zeiss"]         { --brand-glow: rgba(62, 114, 245, 0.30); }
+.trust-logo-card[data-brand="ndr"]           { --brand-glow: rgba(42, 114, 230, 0.28); }
+.trust-logo-card[data-brand="tvn"]           { --brand-glow: rgba(28, 116, 230, 0.28); }
+.trust-logo-card[data-brand="schmidt-array"] { --brand-glow: rgba(215, 224, 235, 0.26); }
+.trust-logo-card[data-brand="scorpions"]     { --brand-glow: rgba(235, 240, 248, 0.28); }
 
 .trust-logo-card:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 .trust-logo-card.is-active {
-  border-color: var(--brand-glow, rgba(90, 143, 181, 0.6));
-  background: linear-gradient(180deg, var(--brand-tint, rgba(90, 143, 181, 0.07)), var(--surface-2));
-  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.85);
-  transform: translateY(-3px);
+  border-color: var(--brand-glow, rgba(90, 143, 181, 0.32));
+  background: var(--surface-2);
+  box-shadow: 0 8px 20px -14px rgba(0, 0, 0, 0.7);
+  transform: translateY(-2px);
 }
 @media (hover: hover) and (pointer: fine) {
   .trust-logo-card:hover {
-    border-color: var(--brand-glow, rgba(90, 143, 181, 0.6));
-    background: linear-gradient(180deg, var(--brand-tint, rgba(90, 143, 181, 0.07)), var(--surface-2));
-    box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.85);
-    transform: translateY(-3px);
+    border-color: var(--brand-glow, rgba(90, 143, 181, 0.32));
+    background: var(--surface-2);
+    box-shadow: 0 8px 20px -14px rgba(0, 0, 0, 0.7);
+    transform: translateY(-2px);
   }
 }
 
@@ -443,30 +443,28 @@ h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; line-height:
 }
 .trust-logo-card.is-active img.logo-mono:not(.logo-mono-only) {
   opacity: 0;
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 .trust-logo-card.is-active img.logo-color {
   opacity: 1;
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 .trust-logo-card.is-active img.logo-mono-only {
   opacity: 1;
-  transform: scale(1.04);
-  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.24));
+  transform: scale(1.03);
 }
 @media (hover: hover) and (pointer: fine) {
   .trust-logo-card:hover img.logo-mono:not(.logo-mono-only) {
     opacity: 0;
-    transform: scale(1.04);
+    transform: scale(1.03);
   }
   .trust-logo-card:hover img.logo-color {
     opacity: 1;
-    transform: scale(1.04);
+    transform: scale(1.03);
   }
   .trust-logo-card:hover img.logo-mono-only {
     opacity: 1;
-    transform: scale(1.04);
-    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.24));
+    transform: scale(1.03);
   }
 }
 /* Optische Feinjustierung für sehr schmale / sehr hohe Wortmarken */
