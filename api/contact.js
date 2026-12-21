@@ -324,13 +324,14 @@ async function handler(req, res, deps = {}) {
     });
   }
 
-  const fromUser = (env.SMTP_USER || "info@kalms.de").trim();
+  const fromRaw = (env.SMTP_FROM || env.SMTP_USER || "anfrage@kalms.de").trim();
+  const fromHeader = fromRaw.includes("<") ? fromRaw : `KALMS Website <${fromRaw}>`;
   const toAddr = (env.CONTACT_TO || "i.tuzhaev@kalms.de").trim();
   const ccAddr = (env.CONTACT_CC || "t.schrickel@kalms.de").trim();
   const payload = buildMailPayload(fields, files);
 
   const mailOptions = {
-    from: `KALMS Website <${fromUser}>`,
+    from: fromHeader,
     to: toAddr,
     ...(ccAddr ? { cc: ccAddr } : {}),
     replyTo: payload.replyTo,
