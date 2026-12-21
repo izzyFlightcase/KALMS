@@ -14,11 +14,18 @@ Important pages:
 - First responders and emergency services: https://www.kalms.de/ngo.html
 
 Core positioning:
-- Custom manufacturing from one-off builds to small series.
+- Custom manufacturing in Hanover (Made in Germany) from one-off builds to small and industrial series (formerly Jürgen Kalms GmbH, today Kalms Flightcase GmbH & Co. KG).
 - Built in Hanover with a focus on fit, handling, durability, and repairability.
 - KALMS evaluates the balance of stability, size, and weight before manufacturing.
 - KALMS rivets critical connections into its stable extrusion system instead of relying only on wood.
-- Standard or partner cases can be used when they are the better shell; KALMS can add custom inserts, modifications, and consulting.
+- Standard or international partner cases (SKB Cases, CRDBAG) can be used when they are the better shell; KALMS can add custom CNC foam inserts, modifications, and consulting.
+
+Key technical facts:
+- Panel thicknesses: 4 mm, 6 mm, or 9 mm (PVC-coated birch plywood, phenolic resin, Dibond, or honeycomb lightweight panels; custom RAL colors and screen printing).
+- Quantity: no minimum order (from 1 piece up to series; every custom build is digitally archived for exact reorders).
+- Typical starting price: compact custom single cases start around 250–350 EUR net depending on size, panel thickness, and interior; larger racks, drawers, and complex CNC inlays are quoted individually.
+- Lead time: typically 2–4 weeks after design approval; express prototypes in ~5 business days available by arrangement for urgent R&D or tour schedules.
+- Warranty: 3-year manufacturer warranty on KALMS in-house builds (structural aluminum profiles and riveted corners; terms at https://www.kalms.de/agb.html#garantie).
 
 Useful quote context:
 - A good case starts before the first rivet: dimensions, weight, connectors, center of gravity, handling, protection requirements, and operating environment must be clarified before production.
