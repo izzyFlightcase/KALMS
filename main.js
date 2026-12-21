@@ -30,6 +30,27 @@
     });
   }
 
+  /* ---- Clean in-page anchor scrolling (keeps shared URL free of #kontakt etc.) ---- */
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener("click", function (ev) {
+      var href = link.getAttribute("href") || "";
+      var id = href.slice(1);
+      if (!id) return;
+      var target = document.getElementById(id);
+      if (!target) return;
+      ev.preventDefault();
+      if (id === "top") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      if (window.history && typeof window.history.replaceState === "function") {
+        var cleanPath = window.location.pathname.replace(/\/index\.html$/, "/");
+        window.history.replaceState(null, "", cleanPath + window.location.search);
+      }
+    });
+  });
+
   /* ---- Standard-Cases carousel tabs + prev/next arrows ---- */
   document.querySelectorAll("[data-carousel]").forEach(function (car) {
     var tabs = car.querySelectorAll(".tab");
