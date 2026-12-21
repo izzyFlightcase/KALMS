@@ -10,4 +10,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://kalms-orpin.vercel.app/sitemap.xml
+Sitemap: https://www.kalms.de/sitemap.xml

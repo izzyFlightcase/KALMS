@@ -2,20 +2,20 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://kalms-orpin.vercel.app/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://kalms-orpin.vercel.app/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kalms-orpin.vercel.app/" />
+    <loc>https://www.kalms.de/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.kalms.de/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kalms.de/" />
   </url>
   <url>
-    <loc>https://kalms-orpin.vercel.app/faq.html</loc>
+    <loc>https://www.kalms.de/faq.html</loc>
   </url>
   <url>
-    <loc>https://kalms-orpin.vercel.app/defense.html</loc>
+    <loc>https://www.kalms.de/defense.html</loc>
   </url>
   <url>
-    <loc>https://kalms-orpin.vercel.app/industrie.html</loc>
+    <loc>https://www.kalms.de/industrie.html</loc>
   </url>
   <url>
-    <loc>https://kalms-orpin.vercel.app/ngo.html</loc>
+    <loc>https://www.kalms.de/ngo.html</loc>
   </url>
 </urlset>

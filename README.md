@@ -1,7 +1,7 @@
 # KALMS — Website
 
 Statische Website (HTML/CSS/JS), gehostet auf Vercel.
-**Live:** https://kalms-orpin.vercel.app
+**Live:** https://www.kalms.de
 
 ## Bearbeiten (ohne Programme)
 1. Datei hier auf GitHub öffnen (z. B. `index.html`), Stift-Symbol klicken.
