@@ -33,7 +33,7 @@
   --accent:    #5a8fb5;   /* dezentes Stahlblau, kein knalliges Blau */
   --accent-hi: #74a6c9;
   --radius:    14px;
-  --maxw:      1200px;
+  --maxw:      1280px;
   --ease:      cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -188,7 +188,7 @@ h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; line-height:
    ============================================================ */
 .hero {
   position: relative;
-  min-height: 100svh;
+  min-height: clamp(620px, calc(100svh - 108px), 972px);
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -209,7 +209,7 @@ h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; line-height:
     linear-gradient(90deg, rgba(11,12,14,0.96) 0%, rgba(11,12,14,0.86) 36%, rgba(11,12,14,0.46) 58%, rgba(11,12,14,0.08) 78%),
     var(--hero-photo);
 }
-.hero-content { position: relative; z-index: 2; padding-top: 112px; padding-bottom: 96px; }
+.hero-content { position: relative; z-index: 2; padding-top: 92px; padding-bottom: 148px; }
 .hero h1 {
   font-size: clamp(2.1rem, 4.4vw, 3.65rem);
   line-height: 1.08;
