@@ -92,6 +92,12 @@ h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; line-height:
   color: var(--accent);
   margin-bottom: 20px;
 }
+@media (max-width: 480px) {
+  .eyebrow {
+    letter-spacing: 0.11em;
+    font-size: 0.68rem;
+  }
+}
 
 .accent-line {
   color: var(--accent-hi);
@@ -204,7 +210,13 @@ h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; line-height:
     var(--hero-photo);
 }
 .hero-content { position: relative; z-index: 2; padding-top: 112px; padding-bottom: 96px; }
-.hero h1 { margin-bottom: 24px; max-width: 17ch; text-wrap: unset; }
+.hero h1 {
+  font-size: clamp(2.1rem, 4.4vw, 3.65rem);
+  line-height: 1.08;
+  margin-bottom: 24px;
+  max-width: 21ch;
+  text-wrap: unset;
+}
 .hero-sub {
   display: block;
   margin-top: 14px;
