@@ -616,6 +616,206 @@
     });
   });
 
+  /* ---- Interactive 3D Scroll-Explosion (Blender Cycles WebP sequence) ---- */
+  document.querySelectorAll("[data-explode-section]").forEach(function (section) {
+    var runway = section.querySelector("[data-explode-runway]");
+    var stickyEl = section.querySelector(".explode-sticky");
+    var canvas = section.querySelector("[data-explode-canvas]");
+    var numEl = section.querySelector("[data-explode-num]");
+    var titleEl = section.querySelector("[data-explode-title]");
+    var descEl = section.querySelector("[data-explode-desc]");
+    var barEl = section.querySelector("[data-explode-bar]");
+    var pills = Array.prototype.slice.call(section.querySelectorAll("[data-explode-jump]"));
+
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (numEl) numEl.textContent = "CAD-EXPLOSION";
+      if (titleEl) titleEl.textContent = "9-mm-Flügeldeckel-Truhe im Detail";
+      if (descEl) descEl.textContent = "Blindnieten, Alu-LocProfile, 9-mm-Birkenmultiplex mit schwarzer Gegenzugfolie und 100-mm-BlueWheels – profilvernietet im Metall.";
+      return;
+    }
+
+    if (!runway || !canvas || !canvas.getContext) return;
+
+    var ctx = canvas.getContext("2d");
+    var totalFrames = Math.max(1, parseInt(section.dataset.frames || "74", 10));
+    var basePath = section.dataset.base || "assets/explode/f";
+    var ext = section.dataset.ext || ".webp";
+
+    var stages = [
+      {
+        max: 0.08,
+        num: "01 / 05",
+        title: "Geschlossen & belastbar",
+        desc: "9-mm-Flügeldeckel-Truhe auf 100-mm-BlueWheels – gebaut für den harten Profi-Alltag."
+      },
+      {
+        max: 0.27,
+        num: "02 / 05",
+        title: "Nieten & Beschläge",
+        desc: "Blindnieten, Kugelecken, Butterfly-Verschlüsse und versenkte Klappgriffe – profilvernietet im Metall statt im Holz."
+      },
+      {
+        max: 0.60,
+        num: "03 / 05",
+        title: "Hauseigenes Alu-Profilsystem",
+        desc: "Strangpress-Aluminiumprofile, Schließprofile und Eckwinkel greifen spielfrei ineinander – die tragende Struktur jedes KALMS-Cases."
+      },
+      {
+        max: 0.86,
+        num: "04 / 05",
+        title: "9-mm-Birkenmultiplex & Rollen",
+        desc: "Mehrlagiges Birkenmultiplex mit Schutzbeschichtung, schwarzer Gegenzugfolie innen und robusten 100-mm-BlueWheels."
+      },
+      {
+        max: 1.01,
+        num: "05 / 05",
+        title: "Formschlüssig montiert",
+        desc: "Jedes Bauteil bleibt dauerhaft austauschbar und reparierbar – konstruiert für jahrelangen Einsatz."
+      }
+    ];
+
+    var images = new Array(totalFrames);
+    var loaded = new Array(totalFrames);
+    var currentTarget = 0;
+    var drawnFrame = -1;
+    var activeStageIdx = -1;
+    var startedLoading = false;
+    var rafPending = false;
+
+    var pad3 = function (n) {
+      return n < 10 ? "00" + n : n < 100 ? "0" + n : String(n);
+    };
+
+    var findNearestLoaded = function (idx) {
+      if (loaded[idx]) return idx;
+      for (var d = 1; d < totalFrames; d++) {
+        if (idx - d >= 0 && loaded[idx - d]) return idx - d;
+        if (idx + d < totalFrames && loaded[idx + d]) return idx + d;
+      }
+      return -1;
+    };
+
+    var drawFrame = function (idx, force) {
+      if (!images[idx]) loadIndex(idx);
+      var pick = findNearestLoaded(idx);
+      if (pick < 0) return;
+      if (!force && pick === drawnFrame) return;
+      var img = images[pick];
+      if (!img || !img.naturalWidth) return;
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      drawnFrame = pick;
+    };
+
+    var loadIndex = function (idx) {
+      if (images[idx]) return;
+      var img = new Image();
+      img.decoding = "async";
+      img.onload = function () {
+        loaded[idx] = true;
+        if (idx === currentTarget || drawnFrame === -1 || Math.abs(idx - currentTarget) < Math.abs(drawnFrame - currentTarget)) {
+          drawFrame(currentTarget, true);
+        }
+      };
+      img.src = basePath + pad3(idx) + ext;
+      images[idx] = img;
+    };
+
+    var preloadAll = function () {
+      if (startedLoading) return;
+      startedLoading = true;
+      // Pass 1: every 4th frame for instant scrub responsiveness
+      for (var i = 0; i < totalFrames; i += 4) loadIndex(i);
+      loadIndex(totalFrames - 1);
+      // Pass 2: fill all in-between frames cleanly
+      var fill = function () {
+        for (var j = 0; j < totalFrames; j++) loadIndex(j);
+      };
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(fill, { timeout: 600 });
+      } else {
+        window.setTimeout(fill, 120);
+      }
+    };
+
+    var updateHud = function (progress) {
+      if (barEl) barEl.style.width = (progress * 100).toFixed(2) + "%";
+      var sIdx = stages.length - 1;
+      for (var i = 0; i < stages.length; i++) {
+        if (progress <= stages[i].max) {
+          sIdx = i;
+          break;
+        }
+      }
+      if (sIdx !== activeStageIdx) {
+        activeStageIdx = sIdx;
+        var st = stages[sIdx];
+        if (numEl) numEl.textContent = st.num;
+        if (titleEl) titleEl.textContent = st.title;
+        if (descEl) descEl.textContent = st.desc;
+        pills.forEach(function (p, idx) {
+          var isAct = idx === sIdx;
+          p.classList.toggle("is-active", isAct);
+          p.setAttribute("aria-selected", String(isAct));
+        });
+      }
+    };
+
+    var getStickyMetrics = function () {
+      var stickyTop = stickyEl ? (parseFloat(window.getComputedStyle(stickyEl).top) || 72) : 72;
+      var stickyH = stickyEl ? stickyEl.offsetHeight : (window.innerHeight - stickyTop);
+      var rect = runway.getBoundingClientRect();
+      var scrollable = Math.max(1, rect.height - stickyH);
+      return { stickyTop: stickyTop, rect: rect, scrollable: scrollable };
+    };
+
+    var onScrollUpdate = function () {
+      rafPending = false;
+      var m = getStickyMetrics();
+      var progress = Math.min(1, Math.max(0, (m.stickyTop - m.rect.top) / m.scrollable));
+      currentTarget = Math.min(totalFrames - 1, Math.round(progress * (totalFrames - 1)));
+      drawFrame(currentTarget, false);
+      updateHud(progress);
+    };
+
+    var requestUpdate = function () {
+      if (rafPending) return;
+      rafPending = true;
+      window.requestAnimationFrame(onScrollUpdate);
+    };
+
+    // Always load frame 0 immediately so canvas is crisp before user arrives
+    loadIndex(0);
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            preloadAll();
+            io.disconnect();
+          }
+        });
+      }, { rootMargin: "1100px 0px" });
+      io.observe(section);
+    } else {
+      preloadAll();
+    }
+
+    pills.forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        preloadAll();
+        var targetP = parseFloat(pill.dataset.explodeJump || "0");
+        var m = getStickyMetrics();
+        var docTop = window.scrollY + m.rect.top;
+        var destY = Math.round(docTop - m.stickyTop + targetP * m.scrollable);
+        window.scrollTo({ top: destY, behavior: "smooth" });
+      });
+    });
+
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate, { passive: true });
+    onScrollUpdate();
+  });
+
   /* ---- Footer year ---- */
   var yearEl = document.querySelector("[data-year]");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
