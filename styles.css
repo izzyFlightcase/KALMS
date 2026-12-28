@@ -371,10 +371,10 @@ h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; line-height:
 .hook-title { color: var(--accent-hi); font-size: 1.18rem; font-weight: 800; letter-spacing: -0.01em; }
 .hook-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
 
-/* ---------- Konstruktion / 3D-Scroll-Explosion (Apple-Look, freigestellt ohne Box) ---------- */
+/* ---------- Konstruktion / Apple AirPods Pro 3D-Scroll-Effekt (X-Ray + Explosion + L-Deckel) ---------- */
 .section-explode {
   background:
-    radial-gradient(ellipse 52% 46% at 50% 48%, rgba(90, 143, 181, 0.075) 0%, rgba(11, 12, 14, 0) 72%),
+    radial-gradient(ellipse 46% 42% at 50% 50%, rgba(90, 143, 181, 0.085) 0%, rgba(11, 12, 14, 0) 70%),
     var(--bg);
   border-bottom: 1px solid var(--line);
   position: relative;
@@ -384,37 +384,38 @@ h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; line-height:
   transform: none;
 }
 .explode-runway {
-  height: auto;
+  height: 360svh;
   position: relative;
 }
 .explode-sticky {
-  position: relative;
-  top: auto;
-  height: auto;
-  padding: clamp(28px, 4.5vh, 56px) 0 clamp(32px, 5vh, 60px);
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 0 24px;
 }
 .explode-inner {
+  width: 100%;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  justify-content: center;
 }
 .explode-stage {
   position: relative;
-  width: min(100%, calc((100vh - 180px) * 16 / 9));
-  min-width: min(100%, 420px);
-  max-width: 1120px;
+  height: min(84svh, 840px);
+  max-width: min(94vw, 1000px);
+  aspect-ratio: 800 / 720;
   margin: 0 auto;
   background: transparent;
   border: 0;
   box-shadow: none;
-  overflow: visible;
 }
 .explode-viewport {
-  position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 100%;
   background: transparent;
-  overflow: visible;
 }
 .explode-canvas,
 .explode-fallback {
@@ -424,38 +425,20 @@ h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; line-height:
   object-fit: contain;
   background: transparent;
 }
-.explode-fallback {
-  display: none;
-}
-.explode-progress {
-  position: relative;
-  width: min(100%, 520px);
-  height: 2px;
-  margin: 8px auto 0;
-  border-radius: 999px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.09);
-}
-.explode-progress-fill {
-  display: block;
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, var(--accent), var(--accent-hi));
-}
+.explode-fallback { display: none; }
 
-@media (max-width: 768px) {
-  .explode-sticky { padding: 20px 0 24px; }
+@media (max-aspect-ratio: 11/10) {
+  .explode-runway { height: 280svh; }
   .explode-stage {
-    width: 100%;
-    min-width: 0;
-    max-width: none;
+    height: auto;
+    width: min(94vw, 880px);
+    max-height: 78svh;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .explode-sticky { padding: 36px 0; }
-  .explode-stage { width: 100%; min-width: 0; max-width: 1120px; }
-  .explode-canvas,
-  .explode-progress { display: none !important; }
+  .explode-runway { height: auto; }
+  .explode-sticky { position: static; height: auto; padding: 48px 0; }
+  .explode-canvas { display: none !important; }
   .explode-fallback { display: block; }
 }
 

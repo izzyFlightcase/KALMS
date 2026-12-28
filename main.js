@@ -616,17 +616,17 @@
     });
   });
 
-  /* ---- Interactive 3D Scroll-Explosion (Apple-style transparent Alpha-WebP sequence) ---- */
+  /* ---- Interactive 3D Scroll-Explosion (Apple AirPods Pro style: X-Ray + explosion + L-lid, inertia scrubbing) ---- */
   document.querySelectorAll("[data-explode-section]").forEach(function (section) {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    var runway = section.querySelector("[data-explode-runway]");
+    var stickyEl = section.querySelector(".explode-sticky");
     var canvas = section.querySelector("[data-explode-canvas]");
-    var barEl = section.querySelector("[data-explode-bar]");
-    var stageEl = section.querySelector(".explode-stage") || canvas;
-    if (!canvas || !canvas.getContext) return;
+    if (!runway || !canvas || !canvas.getContext) return;
 
     var ctx = canvas.getContext("2d");
-    var totalFrames = Math.max(1, parseInt(section.dataset.frames || "96", 10));
+    var totalFrames = Math.max(1, parseInt(section.dataset.frames || "100", 10));
     var basePath = section.dataset.base || "assets/explode/f";
     var ext = section.dataset.ext || ".webp";
 
@@ -634,6 +634,10 @@
     var loaded = new Array(totalFrames);
     var currentTarget = 0;
     var drawnFrame = -1;
+    var smoothFrame = 0;
+    var targetFrame = 0;
+    var animRunning = false;
+    var firstUpdate = true;
     var startedLoading = false;
     var rafPending = false;
 
@@ -691,18 +695,38 @@
       }
     };
 
+    var tick = function () {
+      var diff = targetFrame - smoothFrame;
+      if (Math.abs(diff) < 0.04) {
+        smoothFrame = targetFrame;
+        animRunning = false;
+      } else {
+        smoothFrame += diff * 0.18;
+        window.requestAnimationFrame(tick);
+      }
+      var idx = Math.min(totalFrames - 1, Math.max(0, Math.round(smoothFrame)));
+      currentTarget = idx;
+      drawFrame(idx, false);
+    };
+
     var onScrollUpdate = function () {
       rafPending = false;
-      var rect = stageEl.getBoundingClientRect();
-      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
-      var topOffset = window.innerWidth <= 768 ? 64 : 72;
-      var startTop = vh * 0.88;
-      var endTop = topOffset + 12;
-      var travel = Math.max(1, startTop - endTop);
-      var progress = Math.min(1, Math.max(0, (startTop - rect.top) / travel));
-      currentTarget = Math.min(totalFrames - 1, Math.round(progress * (totalFrames - 1)));
-      drawFrame(currentTarget, false);
-      if (barEl) barEl.style.width = (progress * 100).toFixed(2) + "%";
+      var rect = runway.getBoundingClientRect();
+      var stickyH = stickyEl ? stickyEl.offsetHeight : (window.innerHeight || document.documentElement.clientHeight || 800);
+      var scrollable = Math.max(1, rect.height - stickyH);
+      var progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+      targetFrame = progress * (totalFrames - 1);
+      if (firstUpdate) {
+        firstUpdate = false;
+        smoothFrame = targetFrame;
+        currentTarget = Math.min(totalFrames - 1, Math.max(0, Math.round(smoothFrame)));
+        drawFrame(currentTarget, false);
+        return;
+      }
+      if (!animRunning) {
+        animRunning = true;
+        window.requestAnimationFrame(tick);
+      }
     };
 
     var requestUpdate = function () {
