@@ -702,6 +702,7 @@
       if (!force && pick === drawnFrame) return;
       var img = images[pick];
       if (!img || !img.naturalWidth) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       drawnFrame = pick;
     };
