@@ -384,7 +384,7 @@ h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; line-height:
   transform: none;
 }
 .explode-runway {
-  height: 290vh;
+  height: 340vh;
   position: relative;
 }
 .explode-sticky {
@@ -399,7 +399,7 @@ h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; line-height:
 .explode-inner {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 .explode-header {
   display: flex;
@@ -439,9 +439,9 @@ h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; line-height:
 }
 .explode-stage {
   position: relative;
-  width: min(100%, calc((100vh - 330px) * 16 / 9));
-  min-width: min(100%, 500px);
-  max-width: 1040px;
+  width: min(100%, calc((100vh - 205px) * 16 / 9));
+  min-width: min(100%, 540px);
+  max-width: 1180px;
   margin: 0 auto;
   background: transparent;
   border: 0;
@@ -468,9 +468,9 @@ h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; line-height:
 }
 .explode-progress {
   position: relative;
-  width: min(100%, 720px);
+  width: min(100%, 520px);
   height: 2px;
-  margin: 4px auto 0;
+  margin: 8px auto 0;
   border-radius: 999px;
   overflow: hidden;
   background: rgba(255, 255, 255, 0.09);
@@ -481,78 +481,9 @@ h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; line-height:
   width: 0%;
   background: linear-gradient(90deg, var(--accent), var(--accent-hi));
 }
-.explode-hud {
-  padding: 14px 8px 6px;
-  min-height: 72px;
-  max-width: 760px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: 0;
-}
-.explode-callout {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  text-align: center;
-  flex-wrap: wrap;
-  gap: 5px 12px;
-  width: 100%;
-}
-.explode-step-num {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--accent-hi);
-  background: rgba(90, 143, 181, 0.14);
-  border: 1px solid rgba(90, 143, 181, 0.32);
-  padding: 3px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-.explode-step-title {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text);
-}
-.explode-step-desc {
-  flex: 1 1 100%;
-  font-size: 0.89rem;
-  color: var(--muted);
-  line-height: 1.48;
-}
-.explode-steps {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.explode-pill {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--line);
-  color: var(--muted);
-  padding: 7px 14px;
-  border-radius: 999px;
-  font: inherit;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 0.22s var(--ease), color 0.22s var(--ease), background 0.22s var(--ease);
-}
-.explode-pill:hover {
-  color: var(--text);
-  border-color: rgba(90, 143, 181, 0.55);
-}
-.explode-pill.is-active {
-  background: rgba(90, 143, 181, 0.16);
-  border-color: var(--accent);
-  color: var(--text);
-}
 
 @media (max-width: 768px) {
-  .explode-runway { height: 230vh; }
+  .explode-runway { height: 260vh; }
   .explode-sticky {
     top: 64px;
     height: calc(100svh - 64px);
@@ -565,26 +496,15 @@ h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; line-height:
     min-width: 0;
     max-width: none;
   }
-  .explode-hud {
-    padding: 12px 4px 6px;
-    min-height: 108px;
-    align-items: flex-start;
-  }
-  .explode-callout { flex-direction: column; align-items: center; gap: 6px; }
-  .explode-step-desc { font-size: 0.84rem; }
-  .explode-steps { gap: 6px; }
-  .explode-pill { font-size: 0.74rem; padding: 6px 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .explode-runway { height: auto; }
   .explode-sticky { position: static; height: auto; min-height: 0; padding: 72px 0; }
-  .explode-stage { width: 100%; min-width: 0; max-width: 1040px; }
+  .explode-stage { width: 100%; min-width: 0; max-width: 1180px; }
   .explode-canvas,
   .explode-hint,
-  .explode-progress,
-  .explode-steps { display: none !important; }
+  .explode-progress { display: none !important; }
   .explode-fallback { display: block; }
-  .explode-hud { min-height: 0; }
 }
 
 /* ---------- Vertrauen / Kundenlogos ---------- */
