@@ -484,7 +484,7 @@
       renderLightbox();
     };
 
-    document.querySelectorAll(".carousel-track").forEach(function (track) {
+    document.querySelectorAll(".carousel-track, [data-lightbox-group]").forEach(function (track) {
       var zoomCards = Array.prototype.slice.call(track.querySelectorAll(".case-card-zoom"));
       zoomCards.forEach(function (card, idx) {
         card.addEventListener("click", function () {

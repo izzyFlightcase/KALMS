@@ -1571,6 +1571,193 @@ body.lightbox-open { overflow: hidden; }
   .scroll-cue { bottom: 14px; }
 }
 
+/* ============================================================
+   QUALITÄT-UNTERSEITE (qualitaet.html)
+   ============================================================ */
+.section-cta-row {
+  margin-top: 32px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.quality-hero {
+  position: relative;
+  min-height: clamp(600px, calc(100svh - 108px), 972px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.quality-hero-media {
+  position: absolute;
+  inset: 0;
+  background-color: #0b0c0e;
+  background-image:
+    linear-gradient(180deg, rgba(11,12,14,0.82) 0%, rgba(11,12,14,0.34) 11%, rgba(11,12,14,0.0) 24%, rgba(11,12,14,0.0) 84%, rgba(11,12,14,0.72) 100%),
+    radial-gradient(ellipse 68% 95% at 18% 52%, rgba(11,12,14,0.97) 0%, rgba(11,12,14,0.90) 42%, rgba(11,12,14,0.45) 68%, rgba(11,12,14,0.0) 92%),
+    linear-gradient(90deg, rgba(11,12,14,0.98) 0%, rgba(11,12,14,0.92) 32%, rgba(11,12,14,0.52) 48%, rgba(11,12,14,0.08) 60%, rgba(11,12,14,0.0) 68%),
+    url("assets/qualitaet/hero-ecke-makro.jpg");
+  background-size: cover;
+  background-position: right center;
+}
+.quality-hero h1 {
+  font-size: clamp(2.15rem, 4.4vw, 3.65rem);
+  line-height: 1.08;
+  margin-bottom: 24px;
+  max-width: 19ch;
+  text-wrap: unset;
+}
+
+.quality-proofs {
+  display: grid;
+  gap: clamp(44px, 6vw, 76px);
+  margin-top: 48px;
+}
+.quality-proof {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: center;
+}
+.quality-proof.is-reversed .quality-proof-media { order: 2; }
+.quality-proof.is-reversed .quality-proof-body { order: 1; }
+
+.quality-img-tall {
+  aspect-ratio: 4 / 3;
+}
+.quality-img-tall img {
+  object-position: center 68%;
+}
+.quality-img-landscape {
+  aspect-ratio: 3 / 2;
+}
+.quality-num {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-hi);
+  margin-bottom: 12px;
+}
+.quality-proof-body h3 {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.quality-proof-body p {
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.68;
+  margin-bottom: 14px;
+}
+.quality-proof-body strong {
+  color: var(--text);
+  font-weight: 700;
+}
+.quality-checks {
+  list-style: none;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 9px;
+}
+.quality-checks li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.92rem;
+  color: rgba(244, 245, 246, 0.86);
+  line-height: 1.5;
+}
+.quality-checks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.56em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.quality-panorama {
+  margin: 40px 0 28px;
+}
+.quality-img-pano {
+  aspect-ratio: 1600 / 736;
+}
+.quality-panorama figcaption,
+.quality-tile figcaption {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.quality-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.quality-img-32 {
+  aspect-ratio: 3 / 2;
+}
+.quality-tile {
+  margin: 0;
+}
+
+.quality-surface-note {
+  margin-top: 24px;
+  padding: 20px 26px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.quality-surface-note strong {
+  color: var(--text);
+}
+
+@media (max-width: 960px) {
+  .quality-proof {
+    grid-template-columns: 1fr;
+  }
+  .quality-proof.is-reversed .quality-proof-media,
+  .quality-proof.is-reversed .quality-proof-body {
+    order: unset;
+  }
+  .quality-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .quality-hero {
+    min-height: 100svh;
+    align-items: flex-end;
+  }
+  .quality-hero-media {
+    background-image:
+      linear-gradient(180deg, rgba(11,12,14,0.78) 0%, rgba(11,12,14,0.10) 13%, rgba(11,12,14,0.06) 33%, rgba(11,12,14,0.88) 44%, rgba(11,12,14,1) 53%, rgba(11,12,14,1) 100%),
+      url("assets/qualitaet/hero-ecke-makro-mobil.jpg");
+    background-size: 100% 100%, auto 54%;
+    background-position: center, 62% 32px;
+    background-repeat: no-repeat;
+  }
+  .quality-hero .hero-content {
+    padding-top: clamp(248px, 32svh, 305px);
+    padding-bottom: 52px;
+  }
+  .quality-hero .eyebrow {
+    text-shadow: 0 2px 12px rgba(11, 12, 14, 0.95);
+  }
+  .quality-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
