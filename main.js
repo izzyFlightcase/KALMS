@@ -620,11 +620,10 @@
   document.querySelectorAll("[data-explode-section]").forEach(function (section) {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    var runway = section.querySelector("[data-explode-runway]");
-    var stickyEl = section.querySelector(".explode-sticky");
     var canvas = section.querySelector("[data-explode-canvas]");
     var barEl = section.querySelector("[data-explode-bar]");
-    if (!runway || !canvas || !canvas.getContext) return;
+    var stageEl = section.querySelector(".explode-stage") || canvas;
+    if (!canvas || !canvas.getContext) return;
 
     var ctx = canvas.getContext("2d");
     var totalFrames = Math.max(1, parseInt(section.dataset.frames || "96", 10));
@@ -692,18 +691,15 @@
       }
     };
 
-    var getStickyMetrics = function () {
-      var stickyTop = stickyEl ? (parseFloat(window.getComputedStyle(stickyEl).top) || 72) : 72;
-      var stickyH = stickyEl ? stickyEl.offsetHeight : (window.innerHeight - stickyTop);
-      var rect = runway.getBoundingClientRect();
-      var scrollable = Math.max(1, rect.height - stickyH);
-      return { stickyTop: stickyTop, rect: rect, scrollable: scrollable };
-    };
-
     var onScrollUpdate = function () {
       rafPending = false;
-      var m = getStickyMetrics();
-      var progress = Math.min(1, Math.max(0, (m.stickyTop - m.rect.top) / m.scrollable));
+      var rect = stageEl.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      var topOffset = window.innerWidth <= 768 ? 64 : 72;
+      var startTop = vh * 0.88;
+      var endTop = topOffset + 12;
+      var travel = Math.max(1, startTop - endTop);
+      var progress = Math.min(1, Math.max(0, (startTop - rect.top) / travel));
       currentTarget = Math.min(totalFrames - 1, Math.round(progress * (totalFrames - 1)));
       drawFrame(currentTarget, false);
       if (barEl) barEl.style.width = (progress * 100).toFixed(2) + "%";
