@@ -626,6 +626,8 @@
     if (!runway || !canvas || !canvas.getContext) return;
 
     var ctx = canvas.getContext("2d");
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
     var totalFrames = Math.max(1, parseInt(section.dataset.frames || "100", 10));
     var basePath = section.dataset.base || "assets/explode/f";
     var ext = section.dataset.ext || ".webp";

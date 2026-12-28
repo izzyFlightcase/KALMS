@@ -406,7 +406,7 @@ h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; line-height:
   position: relative;
   height: min(84svh, 840px);
   max-width: min(94vw, 1000px);
-  aspect-ratio: 800 / 720;
+  aspect-ratio: 1600 / 1440;
   margin: 0 auto;
   background: transparent;
   border: 0;
